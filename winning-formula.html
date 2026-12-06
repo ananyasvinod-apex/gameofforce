@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Winning Formula | Game of Forces</title>
+  <meta name="description" content="The Winning Formula, a Game of Forces newsletter: where sports meet science. The science behind every game, made simple and fun for students." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="series" data-section="winning-formula" data-base="">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="21" r="5" fill="#c8ff2e"/><path d="M11 21 L26 6" stroke="#f4f4f6" stroke-width="2.6" stroke-linecap="round"/><path d="M18 6 H26 V14" fill="none" stroke="#f4f4f6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="wordmark">Game<span class="of">of</span>Forces</span>
+      </a>
+      <nav><a href="index.html">Home</a><a href="lapthesis.html">LAPTHESIS</a><a href="index.html" aria-current="page">Winning Formula</a><a href="about.html">About</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero series">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Game of Forces</a> / <b>The Winning Formula</b></p>
+        <p class="eyebrow">// Newsletter · Where sports meet science</p>
+        <h1>The science behind<br />every <em>game.</em></h1>
+        <p class="lede">Science news made simple and fun for students. Each issue cracks open the physics of a different sport, from a cricket ball mid-flight to the geometry of a badminton smash.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="latest"></section>
+
+    <section class="wrap">
+      <div class="toolbar">
+        <h2 class="section-title">All articles</h2>
+        <div class="filters">
+          <input id="q" type="search" placeholder="Search sport, topic…" aria-label="Search articles" />
+          <select id="team" aria-label="Filter by sport"><option value="">All sports</option></select>
+          <select id="season" aria-label="Filter by year"><option value="">All years</option></select>
+        </div>
+      </div>
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="empty" hidden>No articles match those filters.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><b>GAME OF FORCES</b> · The Winning Formula · <span id="year"></span> · An independent blog, not affiliated with any sports league or team.</div>
+  </footer>
+
+  <script src="posts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

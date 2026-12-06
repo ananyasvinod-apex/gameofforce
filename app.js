@@ -1,0 +1,215 @@
+(function () {
+  "use strict";
+
+  var body = document.body;
+  var BASE = body.getAttribute("data-base") || "";        /* all pages live at the top level, so this is "" */
+  var page = body.getAttribute("data-page");
+  var SECTIONS = window.SECTIONS || {};
+  var all = (window.POSTS || []).slice().sort(function (a, b) {
+    return String(b.date).localeCompare(String(a.date));
+  });
+
+  /* ---------- helpers ---------- */
+  function $(s) { return document.querySelector(s); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtDate(d) {
+    var dt = new Date(d + "T12:00:00");
+    return isNaN(dt) ? esc(d) : dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  }
+  function src(p) { return /^(https?:)?\/\//.test(p) ? p : BASE + p; }
+  function sec(p) { return SECTIONS[p.section] || { name: p.section || "", accent: "#c8ff2e", onAccent: "#0b0b0e" }; }
+  function link(p) { return BASE + "post.html?p=" + encodeURIComponent(p.slug); }
+  function secVars(s) { return "--c:" + (s.accent || "#c8ff2e") + ";--oc:" + (s.onAccent || "#0b0b0e"); }
+  function setAccent(s) {
+    if (s && s.accent) body.style.setProperty("--accent", s.accent);
+    if (s && s.onAccent) body.style.setProperty("--on-accent", s.onAccent);
+  }
+  function teamColor(t) { return (window.TEAM_COLORS || {})[t] || "#8a8a93"; }
+  function teamsOf(p) {
+    var seen = {};
+    return (p.upgrades || []).map(function (u) { return u.team; }).filter(function (t) {
+      if (!t || seen[t]) return false; seen[t] = 1; return true;
+    });
+  }
+  function reasonClass(r) {
+    r = String(r || "").toLowerCase();
+    if (r.indexOf("perf") > -1) return "performance";
+    if (r.indexOf("circuit") > -1 || r.indexOf("track") > -1) return "circuit";
+    if (r.indexOf("reliab") > -1) return "reliability";
+    return "other";
+  }
+  function chip(t) { return '<span class="chip" style="--tc:' + teamColor(t) + '">' + esc(t) + "</span>"; }
+  function meta(p) {
+    var bits = [];
+    if (p.badge) bits.push('<span class="round">' + esc(p.badge) + "</span>");
+    else if (p.round != null && p.round !== "") bits.push('<span class="round">R' + esc(p.round) + "</span>");
+    if (p.sport) bits.push("<span>" + esc(p.sport) + "</span>");
+    else if (p.season) bits.push("<span>" + esc(p.season) + "</span>");
+    if (p.circuit) bits.push("<span>" + esc(p.circuit) + "</span>");
+    bits.push("<span>" + fmtDate(p.date) + "</span>");
+    return '<div class="meta">' + bits.join("") + "</div>";
+  }
+  function card(p, showSeries) {
+    var s = sec(p), n = (p.upgrades || []).length;
+    var foot = n
+      ? '<div class="card-foot"><div class="chips">' + teamsOf(p).slice(0, 4).map(chip).join("") + "</div>" +
+        '<span class="count">' + n + " part" + (n === 1 ? "" : "s") + "</span></div>"
+      : (p.tags || []).length ? '<div class="card-foot"><span class="count">#' + p.tags.map(esc).join(" #") + "</span></div>" : "";
+    return '<a class="card' + (p.cover ? " has-cover" : "") + '" style="' + secVars(s) + '" href="' + link(p) + '">' +
+      (p.cover ? '<img class="card-cover" src="' + esc(src(p.cover)) + '" alt="" loading="lazy" />' : "") +
+      (showSeries ? '<span class="series-tag">' + esc(s.name) + (s.sport ? " · " + esc(s.sport) : "") + "</span>" : "") +
+      meta(p) +
+      "<h3>" + esc(p.gp ? p.gp + ": " + p.title : p.title) + "</h3><p>" + esc(p.summary) + "</p>" + foot + "</a>";
+  }
+
+  var yearEl = $("#year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Game of Forces home ---------- */
+  function renderHome() {
+    var cards = Object.keys(SECTIONS).map(function (key) {
+      var s = SECTIONS[key];
+      var posts = all.filter(function (p) { return p.section === key; });
+      var cover = s.cover || (posts[0] && posts[0].cover);
+      return '<a class="series-card" style="' + secVars(s) + '" href="' + esc(s.path || key + ".html") + '">' +
+        (cover ? '<img src="' + esc(src(cover)) + '" alt="" loading="lazy" />' : "") +
+        '<div><span class="sport">' + esc(s.sport) + "</span><h3>" + esc(s.name) + "</h3>" +
+        "<p>" + esc(s.tagline) + '</p><span class="count">' + posts.length + " post" + (posts.length === 1 ? "" : "s") + " →</span></div></a>";
+    }).join("");
+    cards += '<div class="series-card soon"><div><span class="sport" style="color:var(--muted)">Next up</span>' +
+      "<h3>More sports on the way</h3><p>New series will show up here.</p></div></div>";
+    $("#series").innerHTML = cards;
+
+    $("#grid").innerHTML = all.slice(0, 9).map(function (p) { return card(p, true); }).join("");
+    $("#empty").hidden = all.length > 0;
+  }
+
+  /* ---------- Series page (e.g. LAPTHESIS) ---------- */
+  function renderSeries() {
+    var key = body.getAttribute("data-section");
+    var s = SECTIONS[key] || {};
+    setAccent(s);
+    var posts = all.filter(function (p) { return p.section === key; });
+
+    var latest = posts[0];
+    if (latest) {
+      var ups = latest.upgrades || [];
+      var rows = ups.slice(0, 5).map(function (u) {
+        return '<div class="mini-row">' + chip(u.team) + '<span class="comp">' + esc(u.component) + "</span></div>";
+      }).join("");
+      var more = ups.length > 5 ? '<div class="mini-row"><span class="comp">+ ' + (ups.length - 5) + " more</span></div>" : "";
+      /* With an upgrade list the cover sits faintly behind the text; otherwise it gets its own column */
+      var side = ups.length
+        ? '<div class="latest-side"><h4>' + ups.length + (ups.length === 1 ? " part" : " parts") + " declared</h4>" + rows + more + "</div>"
+        : latest.cover ? '<div class="latest-art"><img src="' + esc(src(latest.cover)) + '" alt="" /></div>' : "";
+      $("#latest").innerHTML =
+        '<a class="latest' + (side ? "" : " single") + '" href="' + link(latest) + '">' +
+          (latest.cover && ups.length ? '<img class="latest-cover" src="' + esc(src(latest.cover)) + '" alt="" />' : "") +
+          '<div class="latest-main"><p class="eyebrow">// Latest</p>' + meta(latest) +
+            "<h3>" + esc(latest.gp ? latest.gp + ": " + latest.title : latest.title) + "</h3>" +
+            '<p style="color:var(--muted);margin:0">' + esc(latest.summary) + "</p></div>" +
+          side +
+        "</a>";
+    }
+
+    var teamSel = $("#team"), seasonSel = $("#season");
+    var allTeams = {}, allSeasons = {};
+    posts.forEach(function (p) {
+      teamsOf(p).forEach(function (t) { allTeams[t] = 1; });
+      if (p.season) allSeasons[p.season] = 1;
+    });
+    var teamList = Object.keys(allTeams).sort();
+    /* Series without upgrade tables filter by sport instead of team */
+    var bySport = !teamList.length;
+    if (bySport) {
+      var sports = {};
+      posts.forEach(function (p) { if (p.sport) sports[p.sport] = 1; });
+      teamList = Object.keys(sports).sort();
+      teamSel.options[0].textContent = "All sports";
+      teamSel.setAttribute("aria-label", "Filter by sport");
+    }
+    if (!teamList.length) teamSel.hidden = true;
+    teamList.forEach(function (t) { teamSel.insertAdjacentHTML("beforeend", "<option>" + esc(t) + "</option>"); });
+    Object.keys(allSeasons).sort().reverse().forEach(function (v) { seasonSel.insertAdjacentHTML("beforeend", "<option>" + esc(v) + "</option>"); });
+
+    function draw() {
+      var q = $("#q").value.trim().toLowerCase(), team = teamSel.value, season = seasonSel.value;
+      var list = posts.filter(function (p) {
+        if (team && (bySport ? p.sport !== team : teamsOf(p).indexOf(team) === -1)) return false;
+        if (season && String(p.season) !== season) return false;
+        if (!q) return true;
+        var hay = [p.title, p.gp, p.circuit, p.sport, p.summary, p.body, (p.tags || []).join(" ")]
+          .concat((p.upgrades || []).map(function (u) { return u.team + " " + u.component + " " + u.detail; }))
+          .join(" ").toLowerCase();
+        return hay.indexOf(q) > -1;
+      });
+      $("#grid").innerHTML = list.map(function (p) { return card(p, false); }).join("");
+      $("#empty").hidden = list.length > 0;
+    }
+    ["#q", "#team", "#season"].forEach(function (id) { $(id).addEventListener("input", draw); });
+    draw();
+  }
+
+  /* ---------- Single post ---------- */
+  function renderPost() {
+    var slug = new URLSearchParams(location.search).get("p");
+    var p = all.filter(function (x) { return x.slug === slug; })[0];
+    var el = $("#post");
+    if (!p) {
+      el.innerHTML = '<p class="crumbs"><a href="index.html">Game of Forces</a></p><h1 class="post-title">Post not found</h1><p>That post doesn\'t exist (yet).</p>';
+      return;
+    }
+    var s = sec(p);
+    setAccent(s);
+    var seriesUrl = s.path || (p.section + ".html");
+    var siblings = all.filter(function (x) { return x.section === p.section; });
+    var i = siblings.indexOf(p);
+    document.title = (p.gp ? p.gp + ": " : "") + p.title + " | " + (s.name ? s.name + " | " : "") + "Game of Forces";
+
+    var ups = p.upgrades || [];
+    var noUps = (p.noUpgrades || []).length
+      ? '<div class="no-ups"><span>No upgrades this round</span><div class="chips">' + p.noUpgrades.map(chip).join("") + "</div></div>"
+      : "";
+    var table = ups.length ? (
+      '<section class="sheet"><div class="sheet-head"><span><b>Upgrade sheet</b> · ' + ups.length + (ups.length === 1 ? " part" : " parts") + "</span>" +
+      '<span class="legend"><span class="reason performance">Performance</span><span class="reason circuit">Circuit specific</span><span class="reason reliability">Reliability</span></span></div>' +
+      '<div class="table-scroll"><table><thead><tr><th>Team</th><th>Component</th><th>Reason</th><th>What changed</th></tr></thead><tbody>' +
+      ups.map(function (u) {
+        return '<tr><td class="team" style="--tc:' + teamColor(u.team) + '"><i></i>' + esc(u.team) + "</td>" +
+          "<td>" + esc(u.component) + "</td>" +
+          '<td><span class="reason ' + reasonClass(u.reason) + '">' + esc(u.reason) + "</span></td>" +
+          '<td class="detail">' + esc(u.detail) + "</td></tr>";
+      }).join("") + "</tbody></table></div>" + noUps + "</section>"
+    ) : "";
+
+    var md = p.body || "";
+    var html = window.marked ? window.marked.parse(md) :
+      md.split(/\n{2,}/).map(function (b) { return "<p>" + esc(b) + "</p>"; }).join("");
+
+    var newer = siblings[i - 1], older = siblings[i + 1];
+    var pager = '<nav class="pager">' +
+      (older ? '<a href="' + link(older) + '"><small>← Previous</small>' + esc(older.gp || older.title) + "</a>" : "") +
+      (newer ? '<a class="next" href="' + link(newer) + '"><small>Next →</small>' + esc(newer.gp || newer.title) + "</a>" : "") +
+      "</nav>";
+
+    el.innerHTML =
+      '<p class="crumbs"><a href="index.html">Game of Forces</a> / <a href="' + esc(seriesUrl) + '"><b>' + esc(s.name) + "</b></a></p>" +
+      '<header class="post-head">' + meta(p) +
+      '<h1 class="post-title">' + esc(p.gp ? p.gp + ": " + p.title : p.title) + "</h1>" +
+      '<p class="summary">' + esc(p.summary) + "</p></header>" +
+      (p.cover ? '<img class="post-cover" src="' + esc(src(p.cover)) + '" alt="' + esc(p.circuit || "") + '" />' : "") +
+      table +
+      '<article class="prose">' + html + "</article>" +
+      ((p.tags || []).length ? '<div class="tags">' + p.tags.map(function (t) { return '<span class="tag">#' + esc(t) + "</span>"; }).join("") + "</div>" : "") +
+      pager;
+    el.querySelectorAll(".prose img").forEach(function (img) { img.loading = "lazy"; img.decoding = "async"; });
+  }
+
+  if (page === "home") renderHome();
+  else if (page === "series") renderSeries();
+  else if (page === "post") renderPost();
+})();

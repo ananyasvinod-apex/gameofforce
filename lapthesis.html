@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LAPTHESIS | Game of Forces</title>
+  <meta name="description" content="LAPTHESIS, a Game of Forces series: the technical upgrades every F1 team brings, broken down before each Grand Prix." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="series" data-section="lapthesis" data-base="">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="21" r="5" fill="#c8ff2e"/><path d="M11 21 L26 6" stroke="#f4f4f6" stroke-width="2.6" stroke-linecap="round"/><path d="M18 6 H26 V14" fill="none" stroke="#f4f4f6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="wordmark">Game<span class="of">of</span>Forces</span>
+      </a>
+      <nav><a href="index.html">Home</a><a href="index.html" aria-current="page">LAPTHESIS</a><a href="winning-formula.html">Winning Formula</a><a href="about.html">About</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero series">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Game of Forces</a> / <b>LAPTHESIS</b></p>
+        <p class="eyebrow">// Formula 1 · Technical upgrades, decoded</p>
+        <h1>What every team brings<br />before <em>lights out.</em></h1>
+        <p class="lede">A pre-race breakdown for every Grand Prix: the parts, the physics behind them, and what they'll change on track.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="latest"></section>
+
+    <section class="wrap">
+      <div class="toolbar">
+        <h2 class="section-title">All upgrade sheets</h2>
+        <div class="filters">
+          <input id="q" type="search" placeholder="Search GP, part, team…" aria-label="Search posts" />
+          <select id="team" aria-label="Filter by team"><option value="">All teams</option></select>
+          <select id="season" aria-label="Filter by season"><option value="">All seasons</option></select>
+        </div>
+      </div>
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="empty" hidden>No posts match those filters.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><b>GAME OF FORCES</b> · LAPTHESIS · <span id="year"></span> · An independent blog, not affiliated with Formula 1 or any team.</div>
+  </footer>
+
+  <script src="posts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
