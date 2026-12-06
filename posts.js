@@ -224,6 +224,66 @@ In the end, badminton is so interesting because the same shot can win or lose a 
   /* ---------------- LAPTHESIS ---------------------------------------- */
   {
     section: "lapthesis",
+    slug: "2026-abu-dhabi-upgrades",
+    title: "Last-race wings and test parts",
+    season: 2026,
+    round: 23,
+    gp: "Abu Dhabi Grand Prix",
+    circuit: "Yas Marina Circuit",
+    date: "2026-12-04",
+    summary: "Only three teams bring anything to the finale: a Straight Mode rear wing from Mercedes, a test dive-plane from Red Bull and Audi's next brake duct step, with Red Bull and McLaren level on points in the fight for P3.",
+    cover: "img-2026-abu-dhabi-cover.jpg",
+    tags: ["rear-wing", "straight-mode", "season-finale"],
+    upgrades: [
+      { team: "Mercedes", component: "Rear wing", reason: "Performance", detail: "Reprofiled endplate with the flap-tip winglets removed, letting the flap invert in Straight Mode for a bigger drag and downforce change from Corner Mode." },
+      { team: "Red Bull", component: "Front wing endplate dive-plane", reason: "Performance", detail: "Test item: dive-plane mounted higher up the endplate, following Las Vegas, to stabilise flow around the outer front wing and downstream." },
+      { team: "Audi", component: "Front brake duct deflector", reason: "Performance", detail: "Evolution of the Qatar lower deflector, one step further towards cleaner flow for the rest of the car." }
+    ],
+    noUpgrades: ["McLaren", "Ferrari", "Williams", "Racing Bulls", "Aston Martin", "Haas", "Alpine", "Cadillac"],
+    body: `
+The Yas Marina Circuit, located on Yas Island in Abu Dhabi, United Arab Emirates, is home to the 23rd and final round of the 2026 Formula 1 World Championship.
+
+## The Circuit
+
+![Yas Marina Circuit layout](img-2026-abu-dhabi-map.png)
+
+The Yas Marina Circuit is one of the most recognisable venues on the Formula 1 calendar, famous for its day-to-night race that starts at sunset and finishes under floodlights. This 5.281 km circuit consists of 16 corners and combines a fast, flowing first sector with two long straights and a tight, technical final section that winds around the marina and underneath the W Hotel.
+
+Because the race starts in the evening, track temperatures drop as the race goes on, changing how the tyres behave and giving the teams one more variable to manage in their strategy. The long straights in the middle of the lap give drivers their best chances to overtake, so how efficiently a car cuts through the air in Straight Mode matters a lot here.
+
+Abu Dhabi first hosted a Grand Prix in 2009, and the layout was reprofiled in 2021 to create faster corners and better racing. The lap record stands at 1:26.103, set by Max Verstappen in 2021. The race lasts 58 laps, covering a total distance of 306.183 km. Lewis Hamilton holds the record for the most victories at this circuit, with five wins. Last year, Max Verstappen took victory, with Oscar Piastri and Lando Norris completing the podium as Norris was crowned World Champion.
+
+## Championship Standings
+
+![Constructors' standings](img-2026-abu-dhabi-constructors.png)
+
+The Constructors' Championship has already been decided, with Mercedes securing their first title in over four years and Ferrari set to finish as runners-up. The fight that is still alive is the battle for third between Red Bull and McLaren, and it goes all the way to the final race of the season: the two teams head into Abu Dhabi level on points, with a maximum of 43 points available to each team. Further down the order, Racing Bulls look set to finish fifth, while Haas and Audi are separated by just three points heading into Abu Dhabi in their battle for seventh.
+
+![Drivers' standings](img-2026-abu-dhabi-drivers.png)
+
+The Drivers' Championship was settled in Mexico City, where Kimi Antonelli became the youngest World Champion in Formula 1 history. He arrives in Abu Dhabi on 427 points. Behind him, though, the fight for third place is still on: George Russell sits third on 282 points, with Lando Norris and Lewis Hamilton still in contention.
+
+## Mercedes-AMG Petronas Formula 1 Team
+
+![Mercedes upgrades](img-2026-abu-dhabi-mercedes.png)
+
+Mercedes have brought a reprofiled rear wing to the season finale. Under the 2026 rules, the wings switch between Corner Mode, which creates downforce for the corners, and Straight Mode, which opens the wing up to cut drag on the straights. Mercedes have reshaped the rear wing endplate and removed the small winglets from the tips of the flap, which allows the flap to sit in an inverted position when the car switches into Straight Mode. This increases the change in drag and downforce when the car goes from Corner Mode to Straight Mode, which should help Mercedes on the long straights at Yas Marina.
+
+## Oracle Red Bull Racing
+
+![Red Bull upgrades](img-2026-abu-dhabi-redbull.png)
+
+Oracle Red Bull Racing have brought another change to the front wing endplate dive-plane. After lowering the dive-plane in Las Vegas, the team will now test a version mounted higher up the endplate, building on what they learned there. The aim is to make the airflow around the outer part of the front wing more stable, which also helps the surfaces further down the car work more consistently. As this part is being tested, it will be interesting to see whether it stays on the car for qualifying and the race.
+
+## Audi Revolut F1 Team
+
+![Audi upgrades](img-2026-abu-dhabi-audi.png)
+
+Audi Revolut F1 Team have brought an updated front brake duct deflector for the final round. It is an evolution of the lower deflector they introduced in Qatar, taking the design one step further to guide the airflow more cleanly towards the rest of the car. Like the Qatar update, the aim is flow conditioning: tidying up the air coming off the front wheels so the aerodynamic parts further back can work more efficiently.
+`
+  },
+  {
+    section: "lapthesis",
     slug: "2026-qatar-upgrades",
     title: "One upgrade on the whole grid",
     season: 2026,
