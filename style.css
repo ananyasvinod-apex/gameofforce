@@ -125,10 +125,28 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 .series-card h3, .series-card p { text-shadow: 0 2px 14px rgba(0,0,0,0.6); }
 /* Pill badge saying what kind of series it is (technical vs simplified) */
 .series-badge {
-  display: inline-block; margin-bottom: 12px; padding: 5px 11px; border-radius: 999px;
-  font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--c); border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 14%, rgba(11,11,14,0.75));
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 14px;
+  padding: 7px 16px 7px 12px; border-radius: 999px;
+  font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2;
+  border: 1.5px solid var(--c); background: color-mix(in srgb, var(--c) 9%, #ffffff);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
+.badge-icon { display: inline-flex; color: var(--c); }
+.badge-icon svg { width: 17px; height: 17px; display: block; }
+.badge-div { width: 1.5px; height: 15px; background: var(--c); border-radius: 1px; }
+.badge-label { color: #1d1d22; }
+/* the dot belongs to the detail, so if the badge wraps on a phone the dot moves down with it */
+.badge-detail { display: inline-flex; align-items: center; gap: 10px; color: color-mix(in srgb, var(--c) 88%, #000000); }
+.badge-detail::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: #1d1d22; }
+/* The "more sports" teaser is a slim strip under the series, at every screen size */
+.series-card.soon { grid-column: 1 / -1; min-height: 0; padding: 18px 26px; }
+.series-card.soon > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.series-card.soon h3, .series-card.soon p { margin: 0; }
+.series-card.soon h3 { font-size: 20px; }
+/* Series cards: one per row until there's room for two wide ones (so the badges stay on one line) */
+.series-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 980px) { .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .series-badge { font-size: 10.5px; padding: 6px 13px 6px 10px; gap: 5px 8px; } }
 .series-badge + .sport { display: block; }
 /* One-line "start here" guide above the series cards */
 .start-here { margin: -6px 0 22px; max-width: 760px; color: #c9c9d2; font-size: 16px; }

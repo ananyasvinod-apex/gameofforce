@@ -87,6 +87,28 @@
   var yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  /* ---------- Series badge: [icon | LABEL • detail] ---------- */
+  var BADGE_ICONS = {
+    // checkered flag: pole + a 4x3 grid of alternating squares
+    flag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 22V3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<rect x="5.5" y="3.5" width="15" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
+      '<g fill="currentColor"><rect x="5.5" y="3.5" width="3.75" height="3.67"/><rect x="13" y="3.5" width="3.75" height="3.67"/>' +
+      '<rect x="9.25" y="7.17" width="3.75" height="3.67"/><rect x="16.75" y="7.17" width="3.75" height="3.67"/>' +
+      '<rect x="5.5" y="10.83" width="3.75" height="3.67"/><rect x="13" y="10.83" width="3.75" height="3.67"/></g></svg>',
+    // lightbulb: ideas made simple
+    bulb: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>'
+  };
+  function seriesBadge(b) {
+    if (!b) return "";
+    if (typeof b === "string") b = { label: b };
+    return '<span class="series-badge">' +
+      (b.icon && BADGE_ICONS[b.icon] ? '<span class="badge-icon">' + BADGE_ICONS[b.icon] + '</span><span class="badge-div" aria-hidden="true"></span>' : "") +
+      '<span class="badge-label">' + esc(b.label) + "</span>" +
+      (b.detail ? '<span class="badge-detail">' + esc(b.detail) + "</span>" : "") +
+      "</span>";
+  }
+
   /* ---------- Game of Forces home ---------- */
   function renderHome() {
     var cards = Object.keys(SECTIONS).map(function (key) {
@@ -95,7 +117,7 @@
       var cover = s.cover || (posts[0] && posts[0].cover);
       return '<a class="series-card' + (s.brightCover ? " is-bright" : "") + '" style="' + secVars(s) + '" href="' + esc(s.path || key + ".html") + '">' +
         (cover ? '<img src="' + esc(src(cover)) + '" alt="" loading="lazy" />' : "") +
-        '<div>' + (s.badge ? '<span class="series-badge">' + esc(s.badge) + "</span>" : "") +
+        '<div>' + seriesBadge(s.badge) +
         '<span class="sport">' + esc(s.sport) + "</span><h3>" + esc(s.name) + "</h3>" +
         "<p>" + esc(s.tagline) + '</p><span class="count">' + posts.length + " post" + (posts.length === 1 ? "" : "s") + " →</span></div></a>";
     }).join("");
