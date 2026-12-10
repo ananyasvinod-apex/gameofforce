@@ -10,6 +10,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="intro.css" />
+  <script>
+    /* Intro: cover the page before first paint, unless it already played this session */
+    (function () {
+      var play = /[?&]intro=1(&|$)/.test(location.search);
+      try { if (!play && sessionStorage.getItem("gof-intro-seen") === "1") return; } catch (e) {}
+      document.documentElement.classList.add("gof-intro-on");
+    })();
+  </script>
 </head>
 <body data-page="home" data-base="">
   <header class="site-header">
@@ -63,5 +72,6 @@
 
   <script src="posts.js"></script>
   <script src="app.js"></script>
+  <script src="intro.js"></script>
 </body>
 </html>

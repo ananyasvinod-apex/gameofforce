@@ -1,0 +1,119 @@
+/* =====================================================================
+   GAME OF FORCES: cinematic intro (landing page only)
+   Plays once per browsing session. Built by intro.js.
+   ===================================================================== */
+
+/* Covers the page for the split second before intro.js builds the
+   overlay, so the homepage never flashes first. If the script ever fails,
+   this cover fades away by itself after 4s and the page stays usable. */
+html.gof-intro-on body::after {
+  content: ""; position: fixed; inset: 0; z-index: 9998; background: #050507;
+  animation: gofFailsafe 0.3s 4s forwards;
+}
+@keyframes gofFailsafe { to { opacity: 0; visibility: hidden; } }
+
+.gof-intro {
+  position: fixed; inset: 0; z-index: 9999; overflow: hidden;
+  background: #050507; color: #f4f4f6;
+  font-family: "Titillium Web", system-ui, sans-serif;
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.9s ease;
+}
+.gof-intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Broadcast letterbox bars */
+.gof-intro-bars i {
+  position: absolute; left: 0; right: 0; height: 9vh; background: #000; z-index: 2;
+  transform: scaleY(0); animation: gofBarIn 0.9s 0.1s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+.gof-intro-bars i:first-child { top: 0; transform-origin: top; }
+.gof-intro-bars i:last-child { bottom: 0; transform-origin: bottom; }
+@keyframes gofBarIn { to { transform: scaleY(1); } }
+
+/* Small broadcast HUD */
+.gof-intro-hud {
+  position: absolute; z-index: 3; left: 20px; right: 20px; top: calc(9vh + 14px);
+  display: flex; justify-content: space-between;
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em;
+  color: rgba(244, 244, 246, 0.55); text-transform: uppercase;
+  opacity: 0; animation: gofFadeIn 0.6s 0.4s ease forwards;
+  transition: opacity 0.5s ease;
+}
+.gof-intro-hud .gof-hud-l { color: #c8ff2e; transition: opacity 0.5s ease; }
+.gof-intro.hud-label-off .gof-hud-l { opacity: 0; }
+.gof-intro.show-title .gof-intro-hud { opacity: 0 !important; animation: none; }
+@keyframes gofFadeIn { to { opacity: 1; } }
+
+/* Title reveal */
+.gof-intro-title {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 0 16px 16vh;   /* sits above the cars, not on them */
+}
+.gof-intro-word {
+  font-weight: 900; text-transform: uppercase; line-height: 1;
+  font-size: clamp(38px, 9.5vw, 128px); letter-spacing: 0.32em; white-space: nowrap;
+  clip-path: inset(0 100% 0 0);
+  text-shadow: 0 0 40px rgba(200, 255, 46, 0.12), 0 2px 30px rgba(0, 0, 0, 0.6);
+  transition: clip-path 1.05s cubic-bezier(0.7, 0, 0.2, 1), letter-spacing 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.gof-intro-word span { color: #c8ff2e; font-weight: 400; font-style: italic; margin: 0 0.22em; }
+.gof-intro-rule {
+  height: 2px; width: 0; margin: 22px 0 18px;
+  background: linear-gradient(90deg, transparent, #c8ff2e 20%, #c8ff2e 60%, #e10600 85%, transparent);
+  transition: width 1s 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.gof-intro-title p {
+  margin: 0; font-size: clamp(15px, 2.1vw, 22px); color: #c9c9d2; letter-spacing: 0.02em;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity 0.8s 0.75s ease, transform 0.8s 0.75s ease;
+}
+.gof-intro.show-title .gof-intro-word { clip-path: inset(0 0 0 0); letter-spacing: 0.04em; }
+.gof-intro.show-title .gof-intro-rule { width: min(440px, 64vw); }
+.gof-intro.show-title .gof-intro-title p { opacity: 1; transform: none; }
+
+/* Skip button */
+.gof-intro-skip {
+  position: absolute; z-index: 5; right: 20px; bottom: calc(9vh + 16px);
+  font: 600 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #e6e6ea; background: rgba(5, 5, 7, 0.55); border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px; padding: 10px 16px; cursor: pointer;
+  opacity: 0; transition: opacity 0.4s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.gof-intro-skip.is-in { opacity: 1; }
+.gof-intro-skip:hover { border-color: #c8ff2e; color: #c8ff2e; }
+.gof-intro-skip:focus-visible { outline: 2px solid #c8ff2e; outline-offset: 3px; }
+
+/* Leaving: the intro dissolves into the homepage */
+.gof-intro.is-leaving { opacity: 0; transform: scale(1.045); filter: blur(4px); pointer-events: none; }
+.gof-intro.is-leaving .gof-intro-bars i { transition: transform 0.7s ease; transform: scaleY(0); animation: none; }
+.gof-intro.is-fast { transition-duration: 0.45s; }
+
+/* Homepage settles in as the intro leaves */
+html.gof-intro-reveal .site-header { animation: gofDrop 0.8s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+html.gof-intro-reveal .hero .wrap > * { animation: gofRise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+html.gof-intro-reveal .hero .wrap > :nth-child(2) { animation-delay: 0.08s; }
+html.gof-intro-reveal .hero .wrap > :nth-child(3) { animation-delay: 0.16s; }
+html.gof-intro-reveal .hero-vectors { animation: gofFade 1.2s 0.2s ease both; }
+@keyframes gofRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes gofDrop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes gofFade { from { opacity: 0; } to { opacity: 0.9; } }
+
+/* Reduced motion: a calm title card that fades in and out, no movement */
+.gof-intro.is-reduced .gof-intro-word { clip-path: none; letter-spacing: 0.04em; opacity: 0; transition: opacity 0.6s ease; }
+.gof-intro.is-reduced .gof-intro-rule { width: min(440px, 64vw); opacity: 0; transition: opacity 0.6s 0.2s ease; }
+.gof-intro.is-reduced .gof-intro-title p { transform: none; transition: opacity 0.6s 0.3s ease; }
+.gof-intro.is-reduced.show-title .gof-intro-word,
+.gof-intro.is-reduced.show-title .gof-intro-rule { opacity: 1; }
+.gof-intro.is-reduced.is-leaving { transform: none; filter: none; }
+.gof-intro.is-reduced .gof-intro-bars i { animation: none; transform: scaleY(1); }
+@media (prefers-reduced-motion: reduce) {
+  html.gof-intro-reveal .site-header,
+  html.gof-intro-reveal .hero .wrap > *,
+  html.gof-intro-reveal .hero-vectors { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .gof-intro-hud { font-size: 10px; letter-spacing: 0.1em; left: 16px; right: 16px; }
+  .gof-intro-skip { right: 16px; padding: 9px 14px; font-size: 11px; }
+  .gof-intro-rule { margin: 16px 0 14px; }
+}
