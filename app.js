@@ -109,8 +109,27 @@
       "</span>";
   }
 
+  /* ---------- "Start here" panel (built here so it is right even if an older index.html is served) ---------- */
+  function renderStartHere() {
+    var old = document.querySelector(".start-here");
+    if (!old) return;
+    var panel = document.createElement("nav");
+    panel.className = "start-here";
+    panel.setAttribute("aria-label", "Where to start");
+    panel.innerHTML =
+      '<span class="start-here-label">Start here</span>' +
+      '<a class="start-path wf" href="winning-formula.html"><span class="start-q">New to physics?</span>' +
+        '<span class="start-t">The Winning Formula <span aria-hidden="true">&rarr;</span></span>' +
+        '<span class="start-d">Visual, jargon-free explainers</span></a>' +
+      '<a class="start-path lap" href="lapthesis.html"><span class="start-q">Want deeper technical F1 analysis?</span>' +
+        '<span class="start-t">LAPTHESIS <span aria-hidden="true">&rarr;</span></span>' +
+        '<span class="start-d">Race-by-race upgrade deep dives</span></a>';
+    old.parentNode.replaceChild(panel, old);
+  }
+
   /* ---------- Game of Forces home ---------- */
   function renderHome() {
+    renderStartHere();
     var cards = Object.keys(SECTIONS).map(function (key) {
       var s = SECTIONS[key];
       var posts = all.filter(function (p) { return p.section === key; });

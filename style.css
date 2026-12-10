@@ -150,7 +150,9 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 .series-badge + .sport { display: block; }
 /* One-line "start here" guide above the series cards */
 /* One font throughout (the site's sans), three consistent sizes: label 13 / question 15 / series 19 */
-.start-here {
+/* Before app.js swaps in the panel, hide the old one-line version so it never flashes broken */
+p.start-here { visibility: hidden; min-height: 103px; margin: 0 0 24px; }
+nav.start-here {
   display: grid; grid-template-columns: auto 1fr 1fr; align-items: stretch;
   margin: 0 0 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   font-family: var(--sans); overflow: hidden;
