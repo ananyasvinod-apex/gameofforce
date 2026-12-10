@@ -19,6 +19,8 @@
      summary     one or two sentences for the card on the home page
      cover       optional image shown on the card and at the top of the post
      tags        optional list of short words
+     facts       optional info strip under the title, e.g.
+                   [["Read time", "4 min"], ["Topic", "Physics"], ["Level", "Beginner"]]
      upgrades    optional (LAPTHESIS): the upgrade table, one row per part
                    team, component, reason ("Performance",
                    "Circuit specific", "Reliability" or anything else),
@@ -102,9 +104,8 @@ window.POSTS = [
     summary: "How a stitched leather ball can curve, jag and dip its way past the world's best batters: swing, seam and spin, explained.",
     cover: "img-winning-formula-issue-1-cricket-banner.png",
     tags: ["swing", "seam", "spin", "aerodynamics"],
+    facts: [["Read time", "4 min"], ["Topic", "Physics & biomechanics"], ["Level", "Beginner"]],
     body: `
-**Read time:** 4 min · **Topic:** Physics & biomechanics · **Level:** Beginner
-
 If you've ever watched a batter get beaten by a ball that curved, jagged or dipped at the last moment, you've seen one of cricket's great mysteries.
 
 Whether it's a Jasprit Bumrah inswinger, a Mohammed Shami delivery that nips off the seam, or a Ravichandran Ashwin off-spinner turning sharply, each comes down to physics and biomechanics working together.

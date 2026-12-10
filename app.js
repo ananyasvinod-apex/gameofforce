@@ -243,6 +243,9 @@
       '<h1 class="post-title">' + esc(p.gp ? p.gp + ": " + p.title : p.title) + "</h1>" +
       '<p class="summary">' + esc(p.summary) + "</p>" +
       (author ? '<p class="byline">By <a href="about.html">' + esc(author.name) + "</a></p>" : "") +
+      ((p.facts || []).length ? '<dl class="post-facts">' + p.facts.map(function (f) {
+        return '<div><dt>' + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>";
+      }).join("") + "</dl>" : "") +
       "</header>" +
       (p.cover ? '<img class="post-cover' + coverFitClass(s) + '" src="' + esc(src(p.cover)) + '" alt="' + esc(p.circuit || "") + '" />' : "") +
       table +

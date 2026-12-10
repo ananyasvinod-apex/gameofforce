@@ -149,11 +149,36 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 @media (max-width: 600px) { .series-badge { font-size: 10.5px; padding: 6px 13px 6px 10px; gap: 5px 8px; } }
 .series-badge + .sport { display: block; }
 /* One-line "start here" guide above the series cards */
-.start-here { margin: -6px 0 22px; max-width: 760px; color: #c9c9d2; font-size: 16px; }
-.start-here a { font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; }
-.start-here a.wf { color: #4f7bff; }
-.start-here a.lap { color: #ff3b30; }
-.start-here a:hover { border-bottom-width: 2px; }
+/* One font throughout (the site's sans), three consistent sizes: label 13 / question 15 / series 19 */
+.start-here {
+  display: grid; grid-template-columns: auto 1fr 1fr; align-items: stretch;
+  margin: 0 0 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  font-family: var(--sans); overflow: hidden;
+}
+.start-here-label {
+  display: flex; align-items: center; padding: 0 22px;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand);
+  border-right: 1px solid var(--line);
+}
+.start-path {
+  display: flex; flex-direction: column; gap: 2px; padding: 16px 22px; text-decoration: none;
+  border-left: 1px solid var(--line); transition: background 0.2s;
+}
+.start-here-label + .start-path { border-left: 0; }
+.start-path:hover { background: var(--surface-2); }
+.start-q { font-size: 15px; color: var(--muted); line-height: 1.35; }
+.start-t { font-size: 19px; font-weight: 700; line-height: 1.3; }
+.start-t span { display: inline-block; transition: transform 0.2s; }
+.start-path:hover .start-t span { transform: translateX(4px); }
+.start-d { font-size: 15px; color: #c9c9d2; line-height: 1.35; }
+.start-path.wf .start-t { color: #4f7bff; }
+.start-path.lap .start-t { color: #ff3b30; }
+@media (max-width: 760px) {
+  .start-here { grid-template-columns: 1fr; }
+  .start-here-label { padding: 12px 18px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .start-path { padding: 14px 18px; border-left: 0; }
+  .start-path + .start-path { border-top: 1px solid var(--line); }
+}
 .series-card > div { position: relative; z-index: 1; }
 .series-card .sport { font-family: var(--mono); font-size: 12px; color: var(--c); letter-spacing: 0.08em; text-transform: uppercase; }
 .series-card h3 { margin: 4px 0 6px; font-size: 34px; line-height: 1; font-weight: 900; font-style: italic; letter-spacing: 0.04em; }
@@ -185,6 +210,24 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 .latest-art img.is-contain { object-fit: contain; object-position: center; }
 .card-cover.is-contain { object-fit: contain; background: #f6f3ee; }
 .post-cover.is-contain { object-fit: contain; background: #f6f3ee; }
+
+/* Info strip under an article title (read time, topic, level) */
+.post-facts {
+  display: flex; flex-wrap: wrap; gap: 1px; margin: 22px 0 0; padding: 0;
+  background: var(--line); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: var(--radius); overflow: hidden;
+}
+/* the 1px gaps show the line colour behind, so dividers stay clean however the boxes wrap */
+.post-facts > div { flex: 1 1 auto; padding: 12px 20px; background: var(--surface); }
+.post-facts dt {
+  margin: 0 0 3px; font-family: var(--mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+}
+.post-facts dd { margin: 0; font-size: 16px; font-weight: 600; color: var(--text); }
+@media (max-width: 600px) {
+  .post-facts > div { padding: 10px 14px; }
+  .post-facts dd { font-size: 15px; }
+}
 
 /* Author byline + author box */
 .byline { margin: 14px 0 0; font-family: var(--mono); font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
