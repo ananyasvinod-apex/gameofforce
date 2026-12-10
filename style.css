@@ -56,6 +56,25 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
     linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 32px 32px;
 }
 .hero-vectors { position: absolute; right: 2%; top: 40px; width: min(40vw, 440px); height: auto; opacity: 0.9; pointer-events: none; }
+
+/* Living force diagram: the trajectory flows, the ball drifts along it, and
+   velocity and drag grow and shrink together (drag rises with speed) while
+   gravity (mg) stays constant. One 4.8s cycle, all in sync. */
+.hero-vectors .fbd-path { animation: fbdFlow 1.4s linear infinite; }
+.hero-vectors .fbd-body { animation: fbdFloat 4.8s ease-in-out infinite; }
+.hero-vectors .fbd-v { transform-box: view-box; transform-origin: 232px 150px; animation: fbdV 4.8s ease-in-out infinite; }
+.hero-vectors .fbd-v-label { animation: fbdVLabel 4.8s ease-in-out infinite; }
+.hero-vectors .fbd-drag { transform-box: view-box; transform-origin: 194px 134px; animation: fbdDrag 4.8s ease-in-out infinite; }
+.hero-vectors .fbd-drag-label { animation: fbdDragLabel 4.8s ease-in-out infinite; }
+.hero-vectors .fbd-ball { animation: fbdGlow 4.8s ease-in-out infinite; }
+@keyframes fbdFlow { to { stroke-dashoffset: -28; } }
+@keyframes fbdFloat { 0%, 100% { transform: translate(-6px, 2px); } 50% { transform: translate(8px, -3px); } }
+@keyframes fbdV { 0%, 100% { transform: scaleX(0.86); } 50% { transform: scaleX(1.14); } }
+@keyframes fbdVLabel { 0%, 100% { transform: translateX(-13.7px); } 50% { transform: translateX(13.7px); } }
+@keyframes fbdDrag { 0%, 100% { transform: scale(0.84); } 50% { transform: scale(1.16); } }
+@keyframes fbdDragLabel { 0%, 100% { transform: translate(8.6px, 6.1px); } 50% { transform: translate(-8.6px, -6.1px); } }
+@keyframes fbdGlow { 0%, 100% { stroke: #f4f4f6; } 50% { stroke: #c8ff2e; } }
+@media (prefers-reduced-motion: reduce) { .hero-vectors * { animation: none !important; } }
 .eyebrow { font-family: var(--mono); color: var(--accent); font-size: 13px; letter-spacing: 0.06em; margin: 0 0 12px; }
 .hero h1 {
   font-size: clamp(38px, 7vw, 72px); line-height: 1.0; margin: 0 0 18px;
@@ -100,6 +119,10 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; opacity: 0.35;
 }
 .series-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 35%, rgba(11,11,14,0.55) 70%, transparent 100%); }
+/* Bright, busy covers (the newsletter page) get a heavier scrim so the title stays crisp */
+.series-card.is-bright img { opacity: 0.22; }
+.series-card.is-bright::after { background: linear-gradient(to top, var(--bg) 42%, rgba(11,11,14,0.86) 72%, rgba(11,11,14,0.6) 100%); }
+.series-card h3, .series-card p { text-shadow: 0 2px 14px rgba(0,0,0,0.6); }
 .series-card > div { position: relative; z-index: 1; }
 .series-card .sport { font-family: var(--mono); font-size: 12px; color: var(--c); letter-spacing: 0.08em; text-transform: uppercase; }
 .series-card h3 { margin: 4px 0 6px; font-size: 34px; line-height: 1; font-weight: 900; font-style: italic; letter-spacing: 0.04em; }
@@ -128,6 +151,31 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 .latest.single { grid-template-columns: 1fr; }
 .latest-art { background: #f6f3ee; display: flex; align-items: center; justify-content: center; }
 .latest-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 0; }
+.latest-art img.is-contain { object-fit: contain; object-position: center; }
+.card-cover.is-contain { object-fit: contain; background: #f6f3ee; }
+.post-cover.is-contain { object-fit: contain; background: #f6f3ee; }
+
+/* Author byline + author box */
+.byline { margin: 14px 0 0; font-family: var(--mono); font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
+.byline a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); }
+.byline a:hover { color: var(--accent); }
+.hero .byline { position: relative; margin-top: 22px; }
+.author-box {
+  display: flex; gap: 18px; align-items: flex-start; margin-top: 48px; padding: 22px 24px;
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius);
+}
+.author-mark {
+  flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--accent);
+  font-weight: 900; font-size: 18px; letter-spacing: 0.04em;
+}
+.author-label { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.author-name { margin: 2px 0 6px; font-size: 20px; font-weight: 700; }
+.author-bio { margin: 0 0 10px; color: #c9c9d2; font-size: 15px; line-height: 1.55; }
+.author-links { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--mono); font-size: 12px; }
+.author-links a { color: var(--accent); text-decoration: none; }
+.author-links a:hover { text-decoration: underline; }
+@media (max-width: 600px) { .author-box { padding: 18px; gap: 14px; } .author-mark { width: 42px; height: 42px; font-size: 15px; } }
 .mini-row { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; }
 .mini-row:first-of-type { border-top: 0; }
 .mini-row .comp { color: var(--muted); }

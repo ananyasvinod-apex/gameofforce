@@ -53,6 +53,24 @@
     bits.push("<span>" + fmtDate(p.date) + "</span>");
     return '<div class="meta">' + bits.join("") + "</div>";
   }
+  /* Series with text-heavy banners (coverFit: "contain") show the whole image on a matching background */
+  function coverFitClass(s) { return s.coverFit === "contain" ? " is-contain" : ""; }
+
+  /* Author box at the end of every article (details live in posts.js → window.AUTHOR) */
+  var author = window.AUTHOR || null;
+  function authorBox() {
+    if (!author) return "";
+    var links = (author.links || []).filter(function (l) { return l && l.url; }).map(function (l) {
+      var ext = /^https?:/.test(l.url);
+      return '<a href="' + esc(l.url) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(l.label || l.url) + "</a>";
+    });
+    links.push('<a href="about.html">More about ' + esc(author.name.split(" ")[0]) + " &rarr;</a>");
+    return '<aside class="author-box" aria-label="About the author">' +
+      '<div class="author-mark" aria-hidden="true">' + esc(author.name.split(" ").map(function (w) { return w.charAt(0); }).join("")) + "</div>" +
+      '<div><p class="author-label">Written &amp; built by</p><p class="author-name">' + esc(author.name) + "</p>" +
+      '<p class="author-bio">' + esc(author.bio) + '</p><p class="author-links">' + links.join("") + "</p></div></aside>";
+  }
+
   function card(p, showSeries) {
     var s = sec(p), n = (p.upgrades || []).length;
     var foot = n
@@ -60,7 +78,7 @@
         '<span class="count">' + n + " part" + (n === 1 ? "" : "s") + "</span></div>"
       : (p.tags || []).length ? '<div class="card-foot"><span class="count">#' + p.tags.map(esc).join(" #") + "</span></div>" : "";
     return '<a class="card' + (p.cover ? " has-cover" : "") + '" style="' + secVars(s) + '" href="' + link(p) + '">' +
-      (p.cover ? '<img class="card-cover" src="' + esc(src(p.cover)) + '" alt="" loading="lazy" />' : "") +
+      (p.cover ? '<img class="card-cover' + coverFitClass(s) + '" src="' + esc(src(p.cover)) + '" alt="" loading="lazy" />' : "") +
       (showSeries ? '<span class="series-tag">' + esc(s.name) + (s.sport ? " · " + esc(s.sport) : "") + "</span>" : "") +
       meta(p) +
       "<h3>" + esc(p.gp ? p.gp + ": " + p.title : p.title) + "</h3><p>" + esc(p.summary) + "</p>" + foot + "</a>";
@@ -75,7 +93,7 @@
       var s = SECTIONS[key];
       var posts = all.filter(function (p) { return p.section === key; });
       var cover = s.cover || (posts[0] && posts[0].cover);
-      return '<a class="series-card" style="' + secVars(s) + '" href="' + esc(s.path || key + ".html") + '">' +
+      return '<a class="series-card' + (s.brightCover ? " is-bright" : "") + '" style="' + secVars(s) + '" href="' + esc(s.path || key + ".html") + '">' +
         (cover ? '<img src="' + esc(src(cover)) + '" alt="" loading="lazy" />' : "") +
         '<div><span class="sport">' + esc(s.sport) + "</span><h3>" + esc(s.name) + "</h3>" +
         "<p>" + esc(s.tagline) + '</p><span class="count">' + posts.length + " post" + (posts.length === 1 ? "" : "s") + " →</span></div></a>";
@@ -105,7 +123,7 @@
       /* With an upgrade list the cover sits faintly behind the text; otherwise it gets its own column */
       var side = ups.length
         ? '<div class="latest-side"><h4>' + ups.length + (ups.length === 1 ? " part" : " parts") + " declared</h4>" + rows + more + "</div>"
-        : latest.cover ? '<div class="latest-art"><img src="' + esc(src(latest.cover)) + '" alt="" /></div>' : "";
+        : latest.cover ? '<div class="latest-art"' + (s.coverBg ? ' style="background:' + esc(s.coverBg) + '"' : "") + '><img class="' + (s.coverFit === "contain" ? "is-contain" : "") + '" src="' + esc(src(latest.cover)) + '" alt="" /></div>' : "";
       $("#latest").innerHTML =
         '<a class="latest' + (side ? "" : " single") + '" href="' + link(latest) + '">' +
           (latest.cover && ups.length ? '<img class="latest-cover" src="' + esc(src(latest.cover)) + '" alt="" />' : "") +
@@ -200,11 +218,14 @@
       '<p class="crumbs"><a href="index.html">Game of Forces</a> / <a href="' + esc(seriesUrl) + '"><b>' + esc(s.name) + "</b></a></p>" +
       '<header class="post-head">' + meta(p) +
       '<h1 class="post-title">' + esc(p.gp ? p.gp + ": " + p.title : p.title) + "</h1>" +
-      '<p class="summary">' + esc(p.summary) + "</p></header>" +
-      (p.cover ? '<img class="post-cover" src="' + esc(src(p.cover)) + '" alt="' + esc(p.circuit || "") + '" />' : "") +
+      '<p class="summary">' + esc(p.summary) + "</p>" +
+      (author ? '<p class="byline">By <a href="about.html">' + esc(author.name) + "</a></p>" : "") +
+      "</header>" +
+      (p.cover ? '<img class="post-cover' + coverFitClass(s) + '" src="' + esc(src(p.cover)) + '" alt="' + esc(p.circuit || "") + '" />' : "") +
       table +
       '<article class="prose">' + html + "</article>" +
       ((p.tags || []).length ? '<div class="tags">' + p.tags.map(function (t) { return '<span class="tag">#' + esc(t) + "</span>"; }).join("") + "</div>" : "") +
+      authorBox() +
       pager;
     el.querySelectorAll(".prose img").forEach(function (img) { img.loading = "lazy"; img.decoding = "async"; });
   }

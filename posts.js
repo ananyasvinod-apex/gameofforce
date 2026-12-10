@@ -38,6 +38,18 @@
         change data-section="lapthesis" to data-section="football" in it,
         edit the hero text, and set  path: "football.html"  below.
      3. give your posts  section: "football"                                 */
+/* The author box shown at the bottom of every article.
+   To add links later, fill in the list, for example:
+     links: [ { label: "LinkedIn", url: "https://www.linkedin.com/in/..." },
+              { label: "Email", url: "mailto:you@example.com" } ]          */
+window.AUTHOR = {
+  name: "Ananya Vinod",
+  bio: "A Grade 9 student at NAFL, Bangalore, and the creator of Game of Forces. Ananya writes every LAPTHESIS upgrade breakdown and Winning Formula explainer, and built this site to explain the physics of sport in plain language.",
+  links: [
+    { label: "Email", url: "mailto:ananyasvinod@gmail.com" }
+  ]
+};
+
 window.SECTIONS = {
   lapthesis: {
     name: "LAPTHESIS",
@@ -54,6 +66,9 @@ window.SECTIONS = {
     accent: "#4f7bff",
     onAccent: "#ffffff",
     cover: "img-winning-formula-issue-1-issue1-cover.png",
+    coverFit: "contain",      // newsletter banners are text-heavy: show them whole, never cropped
+    coverBg: "#f6f3ee",       // cream behind the banner, matching the newsletter paper
+    brightCover: true,        // extra-dark overlay on the series card so the title stays readable
     path: "winning-formula.html"
   }
 };
