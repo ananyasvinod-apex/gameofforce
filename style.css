@@ -123,6 +123,19 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 .series-card.is-bright img { opacity: 0.22; }
 .series-card.is-bright::after { background: linear-gradient(to top, var(--bg) 42%, rgba(11,11,14,0.86) 72%, rgba(11,11,14,0.6) 100%); }
 .series-card h3, .series-card p { text-shadow: 0 2px 14px rgba(0,0,0,0.6); }
+/* Pill badge saying what kind of series it is (technical vs simplified) */
+.series-badge {
+  display: inline-block; margin-bottom: 12px; padding: 5px 11px; border-radius: 999px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--c); border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 14%, rgba(11,11,14,0.75));
+}
+.series-badge + .sport { display: block; }
+/* One-line "start here" guide above the series cards */
+.start-here { margin: -6px 0 22px; max-width: 760px; color: #c9c9d2; font-size: 16px; }
+.start-here a { font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; }
+.start-here a.wf { color: #4f7bff; }
+.start-here a.lap { color: #ff3b30; }
+.start-here a:hover { border-bottom-width: 2px; }
 .series-card > div { position: relative; z-index: 1; }
 .series-card .sport { font-family: var(--mono); font-size: 12px; color: var(--c); letter-spacing: 0.08em; text-transform: uppercase; }
 .series-card h3 { margin: 4px 0 6px; font-size: 34px; line-height: 1; font-weight: 900; font-style: italic; letter-spacing: 0.04em; }
@@ -284,6 +297,12 @@ td.team i { display: inline-block; width: 4px; height: 16px; margin-right: 8px; 
   .site-header nav { gap: 14px; }
   .site-header nav a { font-size: 12px; }
   .site-header nav a:first-child { display: none; }   /* the logo already links home */
+}
+@media (max-width: 600px) {
+  /* Phones: logo on the first row, the menu on its own row underneath so nothing gets cut off */
+  .header-inner { height: auto; flex-wrap: wrap; row-gap: 8px; padding-top: 12px; padding-bottom: 10px; }
+  .site-header nav { width: 100%; justify-content: space-between; gap: 10px; }
+  .site-header nav a { font-size: 11.5px; letter-spacing: 0.06em; white-space: nowrap; }
   th, td { padding: 10px 12px; }
   .pager { grid-template-columns: 1fr; }
   .pager .next { grid-column: 1; }

@@ -54,6 +54,7 @@ window.SECTIONS = {
   lapthesis: {
     name: "LAPTHESIS",
     sport: "Formula 1",
+    badge: "Technical · F1 aero & mechanics",
     tagline: "The technical upgrades every team brings, broken down before each Grand Prix.",
     accent: "#e10600",
     onAccent: "#ffffff",
@@ -62,6 +63,7 @@ window.SECTIONS = {
   "winning-formula": {
     name: "The Winning Formula",
     sport: "Multi-sport newsletter",
+    badge: "Simplified · Visual & beginner-friendly",
     tagline: "Where sports meet science: the science behind every game, made simple and fun for students.",
     accent: "#4f7bff",
     onAccent: "#ffffff",

@@ -95,7 +95,8 @@
       var cover = s.cover || (posts[0] && posts[0].cover);
       return '<a class="series-card' + (s.brightCover ? " is-bright" : "") + '" style="' + secVars(s) + '" href="' + esc(s.path || key + ".html") + '">' +
         (cover ? '<img src="' + esc(src(cover)) + '" alt="" loading="lazy" />' : "") +
-        '<div><span class="sport">' + esc(s.sport) + "</span><h3>" + esc(s.name) + "</h3>" +
+        '<div>' + (s.badge ? '<span class="series-badge">' + esc(s.badge) + "</span>" : "") +
+        '<span class="sport">' + esc(s.sport) + "</span><h3>" + esc(s.name) + "</h3>" +
         "<p>" + esc(s.tagline) + '</p><span class="count">' + posts.length + " post" + (posts.length === 1 ? "" : "s") + " →</span></div></a>";
     }).join("");
     cards += '<div class="series-card soon"><div><span class="sport" style="color:var(--muted)">Next up</span>' +
