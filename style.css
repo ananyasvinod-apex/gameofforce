@@ -148,40 +148,33 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 @media (min-width: 980px) { .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .series-badge { font-size: 10.5px; padding: 6px 13px 6px 10px; gap: 5px 8px; } }
 .series-badge + .sport { display: block; }
-/* One-line "start here" guide above the series cards */
-/* One font throughout (the site's sans), three consistent sizes: label 13 / question 15 / series 19 */
-/* Before app.js swaps in the panel, hide the old one-line version so it never flashes broken */
-p.start-here { visibility: hidden; min-height: 103px; margin: 0 0 24px; }
-nav.start-here {
-  display: grid; grid-template-columns: auto 1fr 1fr; align-items: stretch;
-  margin: 0 0 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  font-family: var(--sans); overflow: hidden;
+.series-card > div { position: relative; z-index: 1; }
+
+/* ---------- "Start here" guide (built by app.js, placed above the series cards) ---------- */
+.start-here { display: none !important; }             /* any older version left in an old index.html */
+/* One board: label on the left, then one column per series, split by thin lines */
+.gof-start {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); margin: 0 0 24px; font-family: var(--sans);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
 }
-.start-here-label {
-  display: flex; align-items: center; padding: 0 22px;
+.gof-start-label {
+  display: flex; align-items: center; margin: 0; padding: 0 22px;
   font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand);
-  border-right: 1px solid var(--line);
 }
-.start-path {
+.gof-start-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gof-start-option {
   display: flex; flex-direction: column; gap: 2px; padding: 16px 22px; text-decoration: none;
   border-left: 1px solid var(--line); transition: background 0.2s;
 }
-.start-here-label + .start-path { border-left: 0; }
-.start-path:hover { background: var(--surface-2); }
-.start-q { font-size: 15px; color: var(--muted); line-height: 1.35; }
-.start-t { font-size: 19px; font-weight: 700; line-height: 1.3; }
-.start-t span { display: inline-block; transition: transform 0.2s; }
-.start-path:hover .start-t span { transform: translateX(4px); }
-.start-d { font-size: 15px; color: #c9c9d2; line-height: 1.35; }
-.start-path.wf .start-t { color: #4f7bff; }
-.start-path.lap .start-t { color: #ff3b30; }
+.gof-start-option:hover { background: var(--surface-2); }
+.gof-start-q { font-size: 15px; line-height: 1.35; color: var(--muted); }
+.gof-start-name { font-size: 19px; line-height: 1.3; font-weight: 700; color: var(--opt); }
+.gof-start-desc { font-size: 15px; line-height: 1.35; color: #c9c9d2; }
 @media (max-width: 760px) {
-  .start-here { grid-template-columns: 1fr; }
-  .start-here-label { padding: 12px 18px; border-right: 0; border-bottom: 1px solid var(--line); }
-  .start-path { padding: 14px 18px; border-left: 0; }
-  .start-path + .start-path { border-top: 1px solid var(--line); }
+  .gof-start, .gof-start-options { grid-template-columns: minmax(0, 1fr); }
+  .gof-start-label { padding: 12px 18px; }
+  .gof-start-option { padding: 14px 18px; border-left: 0; border-top: 1px solid var(--line); }
 }
-.series-card > div { position: relative; z-index: 1; }
 .series-card .sport { font-family: var(--mono); font-size: 12px; color: var(--c); letter-spacing: 0.08em; text-transform: uppercase; }
 .series-card h3 { margin: 4px 0 6px; font-size: 34px; line-height: 1; font-weight: 900; font-style: italic; letter-spacing: 0.04em; }
 .series-card p { margin: 0 0 12px; color: #c9c9d2; font-size: 15px; }

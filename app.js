@@ -109,22 +109,31 @@
       "</span>";
   }
 
-  /* ---------- "Start here" panel (built here so it is right even if an older index.html is served) ---------- */
+  /* ---------- "Start here" guide ----------
+     Built entirely here and placed right above the series cards, so it never
+     depends on index.html. Any older version left in the page is removed first. */
   function renderStartHere() {
-    var old = document.querySelector(".start-here");
-    if (!old) return;
-    var panel = document.createElement("nav");
-    panel.className = "start-here";
-    panel.setAttribute("aria-label", "Where to start");
-    panel.innerHTML =
-      '<span class="start-here-label">Start here</span>' +
-      '<a class="start-path wf" href="winning-formula.html"><span class="start-q">New to physics?</span>' +
-        '<span class="start-t">The Winning Formula <span aria-hidden="true">&rarr;</span></span>' +
-        '<span class="start-d">Visual, jargon-free explainers</span></a>' +
-      '<a class="start-path lap" href="lapthesis.html"><span class="start-q">Want deeper technical F1 analysis?</span>' +
-        '<span class="start-t">LAPTHESIS <span aria-hidden="true">&rarr;</span></span>' +
-        '<span class="start-d">Race-by-race upgrade deep dives</span></a>';
-    old.parentNode.replaceChild(panel, old);
+    var leftovers = document.querySelectorAll(".start-here, .gof-start");
+    for (var i = 0; i < leftovers.length; i++) leftovers[i].parentNode.removeChild(leftovers[i]);
+    var series = document.getElementById("series");
+    if (!series) return;
+    var box = document.createElement("nav");
+    box.className = "gof-start";
+    box.setAttribute("aria-label", "Where to start");
+    box.innerHTML =
+      '<p class="gof-start-label">Start here</p>' +
+      '<div class="gof-start-options">' +
+        /* same order as the series cards below: LAPTHESIS, then The Winning Formula */
+        '<a class="gof-start-option" href="lapthesis.html" style="--opt:#ff3b30">' +
+          '<span class="gof-start-q">Want deeper technical F1 analysis?</span>' +
+          '<span class="gof-start-name">LAPTHESIS &rarr;</span>' +
+          '<span class="gof-start-desc">Race-by-race upgrade deep dives</span></a>' +
+        '<a class="gof-start-option" href="winning-formula.html" style="--opt:#4f7bff">' +
+          '<span class="gof-start-q">New to physics?</span>' +
+          '<span class="gof-start-name">The Winning Formula &rarr;</span>' +
+          '<span class="gof-start-desc">Visual, jargon-free explainers</span></a>' +
+      "</div>";
+    series.parentNode.insertBefore(box, series);
   }
 
   /* ---------- Game of Forces home ---------- */
