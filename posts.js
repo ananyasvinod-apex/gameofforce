@@ -95,6 +95,76 @@ window.POSTS = [
   /* ---------------- THE WINNING FORMULA ------------------------------ */
   {
     section: "winning-formula",
+    slug: "the-angle-game",
+    title: "The Angle Game",
+    badge: "Issue 2",
+    sport: "Badminton",
+    season: 2026,
+    date: "2026-06-01",
+    summary: "Badminton looks fast and chaotic, but every winning shuttle comes down to one thing: angles. Smashes, net shots and cross-courts, broken down.",
+    cover: "img-winning-formula-issue-1-badminton-banner.png",
+    tags: ["angles", "smash", "geometry"],
+    body: `
+Badminton looks fast and chaotic, but every shuttle that lands in the right spot comes down to one thing: angles.
+
+![Badminton player jumping for a smash](img-winning-formula-issue-1-badminton-player.png)
+
+Whether it's a sharp smash from PV Sindhu, a deceptive net shot from Lin Dan, or a cross-court flick from Lakshya Sen, players are constantly using angles to make the shuttle land where their opponent can't reach.
+
+Players use angles in three main ways: smash angles, net angles, and court coverage angles. Each one creates a different problem for the opponent.
+
+*Seems difficult to understand, right? Let's break it down!*
+
+## Smash angles
+
+Smash angles are the steepest and most powerful shots in badminton. The steeper the angle, the harder it is for the opponent to return.
+
+**How it works:**
+
+- The shuttle travels fastest when hit downward from a high contact point.
+- Taller players, or players who jump high (like Viktor Axelsen), can hit smashes at sharper angles, giving opponents less time to react.
+- The angle of the racket head at the moment of contact decides where the shuttle goes. Even a small tilt can send it sharply left, right or straight down the line.
+
+Good smashers also aim for the body of the opponent. A smash angled at the chest or shoulder is hard to return because the player has to move the racket out of the way before swinging.
+
+When the smash is too flat, opponents have more time and can lift it back. So players train for years to get the steep, sharp angle that makes the shot unreturnable.
+
+## Net angles
+
+Net angles are very different from smashes. Instead of using power, players use precision and a soft touch to drop the shuttle just over the net.
+
+**How a good net shot works:**
+
+- A good net shot uses a very small angle. The racket is tilted gently so the shuttle barely crosses the net before falling.
+- The lower the shuttle drops on the opponent's side, the harder it is for them to lift it back. This forces them into a weak return that can be smashed.
+- Players like Marcus Fernaldi Gideon and Kevin Sanjaya are famous for their net angles because they can disguise the shot until the last second.
+
+Net kills happen when the opponent lifts the shuttle too high and a player slices it down at a sharp angle right at the net. The smaller the angle, the more skill it takes. Net shots are won and lost by millimetres.
+
+## Cross-court angles
+
+Cross-court angles stretch the opponent to the far corners of the court. The wider the angle, the longer the distance they have to run.
+
+**How cross-court shots work:**
+
+- A cross-court shot is hit diagonally instead of straight down the line, so the shuttle travels a longer path through the air.
+- This gives the opponent more time to react but also forces them to cover more ground. If they are already out of position, a wide cross-court shot can win the point instantly.
+- Double corners are a clever trick. Players hit one shot to the front corner, then a cross-court shot to the back corner, making the opponent run diagonally across the entire court.
+
+> **Did you know?** A badminton smash has been clocked at over 565 km/h, making the shuttlecock the fastest projectile in any racket sport.
+
+In the end, badminton is so interesting because the same shot can win or lose a point depending on just a few degrees of angle.
+
+## Glossary
+
+- **Net shot:** a delicate shot played just over the net to make the opponent lift the shuttle.
+- **Double corners:** hitting front then back corners to force the opponent into diagonal running.
+- **Disguise:** hiding the shot's intent until the last second to fool the opponent.
+- **Net kill:** a sharp downward shot played right at the net when the opponent lifts the shuttle too high.
+`
+  },
+  {
+    section: "winning-formula",
     slug: "twists-turns-and-wickets",
     title: "Twists, Turns & Wickets",
     badge: "Issue 1",
@@ -166,76 +236,6 @@ In the end, cricket is so interesting because small things (the angle of the sea
 - **LBW (Leg Before Wicket):** a method of dismissal where the batter's body blocks a ball that would have hit the stumps.
 - **Finger spin:** spin created mainly by the fingers, used to turn the ball one way.
 - **Wrist spin:** spin created by the wrist, often producing sharper turn.
-`
-  },
-  {
-    section: "winning-formula",
-    slug: "the-angle-game",
-    title: "The Angle Game",
-    badge: "Issue 1",
-    sport: "Badminton",
-    season: 2026,
-    date: "2026-05-01",
-    summary: "Badminton looks fast and chaotic, but every winning shuttle comes down to one thing: angles. Smashes, net shots and cross-courts, broken down.",
-    cover: "img-winning-formula-issue-1-badminton-banner.png",
-    tags: ["angles", "smash", "geometry"],
-    body: `
-Badminton looks fast and chaotic, but every shuttle that lands in the right spot comes down to one thing: angles.
-
-![Badminton player jumping for a smash](img-winning-formula-issue-1-badminton-player.png)
-
-Whether it's a sharp smash from PV Sindhu, a deceptive net shot from Lin Dan, or a cross-court flick from Lakshya Sen, players are constantly using angles to make the shuttle land where their opponent can't reach.
-
-Players use angles in three main ways: smash angles, net angles, and court coverage angles. Each one creates a different problem for the opponent.
-
-*Seems difficult to understand, right? Let's break it down!*
-
-## Smash angles
-
-Smash angles are the steepest and most powerful shots in badminton. The steeper the angle, the harder it is for the opponent to return.
-
-**How it works:**
-
-- The shuttle travels fastest when hit downward from a high contact point.
-- Taller players, or players who jump high (like Viktor Axelsen), can hit smashes at sharper angles, giving opponents less time to react.
-- The angle of the racket head at the moment of contact decides where the shuttle goes. Even a small tilt can send it sharply left, right or straight down the line.
-
-Good smashers also aim for the body of the opponent. A smash angled at the chest or shoulder is hard to return because the player has to move the racket out of the way before swinging.
-
-When the smash is too flat, opponents have more time and can lift it back. So players train for years to get the steep, sharp angle that makes the shot unreturnable.
-
-## Net angles
-
-Net angles are very different from smashes. Instead of using power, players use precision and a soft touch to drop the shuttle just over the net.
-
-**How a good net shot works:**
-
-- A good net shot uses a very small angle. The racket is tilted gently so the shuttle barely crosses the net before falling.
-- The lower the shuttle drops on the opponent's side, the harder it is for them to lift it back. This forces them into a weak return that can be smashed.
-- Players like Marcus Fernaldi Gideon and Kevin Sanjaya are famous for their net angles because they can disguise the shot until the last second.
-
-Net kills happen when the opponent lifts the shuttle too high and a player slices it down at a sharp angle right at the net. The smaller the angle, the more skill it takes. Net shots are won and lost by millimetres.
-
-## Cross-court angles
-
-Cross-court angles stretch the opponent to the far corners of the court. The wider the angle, the longer the distance they have to run.
-
-**How cross-court shots work:**
-
-- A cross-court shot is hit diagonally instead of straight down the line, so the shuttle travels a longer path through the air.
-- This gives the opponent more time to react but also forces them to cover more ground. If they are already out of position, a wide cross-court shot can win the point instantly.
-- Double corners are a clever trick. Players hit one shot to the front corner, then a cross-court shot to the back corner, making the opponent run diagonally across the entire court.
-
-> **Did you know?** A badminton smash has been clocked at over 565 km/h, making the shuttlecock the fastest projectile in any racket sport.
-
-In the end, badminton is so interesting because the same shot can win or lose a point depending on just a few degrees of angle.
-
-## Glossary
-
-- **Net shot:** a delicate shot played just over the net to make the opponent lift the shuttle.
-- **Double corners:** hitting front then back corners to force the opponent into diagonal running.
-- **Disguise:** hiding the shot's intent until the last second to fool the opponent.
-- **Net kill:** a sharp downward shot played right at the net when the opponent lifts the shuttle too high.
 `
   },
 
