@@ -206,6 +206,16 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 .card-cover.is-contain { object-fit: contain; background: #f6f3ee; }
 .post-cover.is-contain { object-fit: contain; background: #f6f3ee; }
 
+/* Wide telemetry graphs */
+.prose .chart-scroll { margin: 20px 0; overflow-x: auto; background: #15151a; border: 1px solid var(--line); border-radius: var(--radius); }
+.prose .chart-scroll img { width: 100%; margin: 0; background: transparent; border-radius: 0; }
+@media (max-width: 760px) { .prose .chart-scroll img { width: 820px; max-width: none; } }
+
+.chart-key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 18px 0 0; font-size: 15px; font-weight: 600; color: var(--text); }
+.chart-key span { display: inline-flex; align-items: center; gap: 8px; }
+.chart-key i { width: 22px; height: 3px; border-radius: 2px; }
+.prose .chart-key + .chart-scroll { margin-top: 10px; }
+
 /* Info strip under an article title (read time, topic, level) */
 .post-facts {
   display: flex; flex-wrap: wrap; gap: 1px; margin: 22px 0 0; padding: 0;

@@ -31,7 +31,8 @@
   function teamColor(t) { return (window.TEAM_COLORS || {})[t] || "#8a8a93"; }
   function teamsOf(p) {
     var seen = {};
-    return (p.upgrades || []).map(function (u) { return u.team; }).filter(function (t) {
+    /* p.teams lets articles without an upgrade table still show up under the team filter */
+    return (p.teams || []).concat((p.upgrades || []).map(function (u) { return u.team; })).filter(function (t) {
       if (!t || seen[t]) return false; seen[t] = 1; return true;
     });
   }
@@ -275,13 +276,31 @@
         return '<div><dt>' + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>";
       }).join("") + "</dl>" : "") +
       "</header>" +
-      (p.cover ? '<img class="post-cover' + coverFitClass(s) + '" src="' + esc(src(p.cover)) + '" alt="' + esc(p.circuit || "") + '" />' : "") +
+      (p.cover && p.coverOnPost !== false ? '<img class="post-cover' + coverFitClass(s) + '" src="' + esc(src(p.cover)) + '" alt="' + esc(p.circuit || "") + '" />' : "") +
       table +
       '<article class="prose">' + html + "</article>" +
       ((p.tags || []).length ? '<div class="tags">' + p.tags.map(function (t) { return '<span class="tag">#' + esc(t) + "</span>"; }).join("") + "</div>" : "") +
       authorBox() +
       pager;
-    el.querySelectorAll(".prose img").forEach(function (img) { img.loading = "lazy"; img.decoding = "async"; });
+    el.querySelectorAll(".prose img").forEach(function (img) {
+      img.loading = "lazy"; img.decoding = "async";
+      /* telemetry graphs are very wide: on phones they scroll sideways instead of shrinking to nothing */
+      if (/-telemetry-/.test(img.getAttribute("src"))) {
+        var wrap = document.createElement("div");
+        wrap.className = "chart-scroll";
+        var full = document.createElement("a");       /* click a graph to open it full size */
+        full.href = img.getAttribute("src"); full.target = "_blank"; full.rel = "noopener"; full.title = "Open full size";
+        img.parentNode.insertBefore(wrap, img); full.appendChild(img); wrap.appendChild(full);
+        if ((p.chartKey || []).length) {              /* which line is which driver */
+          var key = document.createElement("div");
+          key.className = "chart-key";
+          key.innerHTML = p.chartKey.map(function (k) {
+            return '<span><i style="background:' + esc(k[1]) + '"></i>' + esc(k[0]) + "</span>";
+          }).join("");
+          wrap.parentNode.insertBefore(key, wrap);
+        }
+      }
+    });
   }
 
   if (page === "home") renderHome();

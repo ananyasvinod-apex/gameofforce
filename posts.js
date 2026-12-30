@@ -242,6 +242,89 @@ In the end, cricket is so interesting because small things (the angle of the sea
   /* ---------------- LAPTHESIS ---------------------------------------- */
   {
     section: "lapthesis",
+    slug: "2026-russell-antonelli-telemetry",
+    title: "Reading the Race: A Telemetry Comparison of George Russell and Kimi Antonelli",
+    badge: "Telemetry",
+    season: 2026,
+    circuit: "Canadian Grand Prix",
+    date: "2026-12-30",
+    summary: "Six graphs, two Mercedes drivers, one qualifying run. What speed, delta, throttle, braking, RPM and gear traces from Canada tell us about how Russell and Antonelli drive a lap.",
+    cover: "img-2026-telemetry-speed.png",
+    coverOnPost: false,       // the cover is also the first graph in the article, so don't show it twice
+    teams: ["Mercedes"],
+    chartKey: [["George Russell", "#6fcfb0"], ["Kimi Antonelli", "#ffffff"]],   // line colours, shown above every graph
+    tags: ["telemetry", "qualifying", "data"],
+    facts: [["Drivers", "Russell vs Antonelli"], ["Race", "2026 Canadian Grand Prix"], ["Session", "Q3, run 2"]],
+    body: `
+Telemetry is the collection and analysis of data from a Formula 1 car while it is on track. It allows teams to monitor different aspects of the car's performance, including speed, throttle, braking, engine RPM and gear selection. By studying this data, engineers can understand how a driver is handling the car, identify differences between drivers and see where time is being gained or lost.
+
+For this article, I'll be comparing George Russell and Kimi Antonelli using six telemetry graphs from run 2 of Q3 of the 2026 Canadian Grand Prix.
+
+## Speed
+
+![Speed graph in km/h for both drivers, by corner](img-2026-telemetry-speed.png)
+
+The speed graph shows how quickly each car is travelling at different points around the circuit. The sharp drops in the traces represent the drivers slowing down for corners, while the increases show them accelerating out of those corners and onto the straights.
+
+Both drivers follow a fairly similar overall pattern, but there are small differences in their speeds through certain sections. Around Turn 2, for example, both cars slow down to approximately 75–80 km/h. Turn 6 also shows a significant reduction in speed. These changes are closely linked to cornering: as the car travels through a bend, the tyres must provide enough grip to keep it following the intended path. Drivers therefore have to manage their speed carefully, balancing the need to maintain momentum with the available grip.
+
+## Delta
+
+![Delta graph showing the time difference in seconds around the lap](img-2026-telemetry-delta.png)
+
+While the speed graph shows how fast the cars are travelling, the delta graph helps us understand how their progress compares over the lap. It shows how the time difference between the two drivers changes as they move around the circuit.
+
+One of the more noticeable variations appears around Turn 6, where the delta trace changes significantly. This suggests that the difference between the drivers develops through this section rather than remaining constant throughout the lap. There are also smaller variations around other corners, including Turn 8.
+
+A useful thing to understand here is that a driver can lose time in one section and recover it later. Therefore, a change in the delta at a particular corner should not automatically be treated as the final gap between the two drivers. It is the overall change across the lap that matters.
+
+## Throttle
+
+![Throttle graph in percent for both drivers, by corner](img-2026-telemetry-throttle.png)
+
+The throttle graph shows how much accelerator input each driver is applying. A reading close to 100% represents full throttle, while lower values indicate that the driver has reduced the input.
+
+On the straights, both drivers spend much of their time close to full throttle. As they approach corners, however, the throttle drops as they prepare to slow down and change direction. It then increases again as they exit the corner.
+
+The differences between the two traces are particularly interesting around corner exits. Applying the throttle earlier can help a driver accelerate sooner, but doing so requires careful control. If too much power is applied before the car has enough grip, the tyres may struggle to transfer that power to the track. This makes throttle application an important part of finding a quick and controlled exit from a corner.
+
+## Braking
+
+![Brake graph showing on and off for both drivers, by corner](img-2026-telemetry-brake.png)
+
+The braking graph identifies the points at which the drivers apply their brakes. Unlike the speed graph, which shows the resulting change in velocity, this graph shows when braking is taking place.
+
+There are several clear braking zones around the circuit, particularly at Turn 10 and the final sequence of Turns 13 and 14. In these sections, the drivers must reduce their speed before entering the corners.
+
+Braking is also an important example of energy conversion in a Formula 1 car. As the car slows down, its kinetic energy is converted mainly into heat through the braking system. The tyres must simultaneously maintain enough grip to control the car's deceleration.
+
+The two traces can help us compare when each driver starts and finishes braking. However, this particular graph only displays braking as an ON/OFF signal. It does not show the exact brake pressure, so it cannot tell us directly who is braking harder.
+
+## RPM
+
+![Engine RPM graph for both drivers, by corner](img-2026-telemetry-rpm.png)
+
+RPM stands for revolutions per minute and measures how quickly the engine is rotating. The RPM graph shows how this changes as the drivers accelerate, brake and shift gears.
+
+As the cars accelerate, the RPM generally increases. When the drivers slow down and shift into lower gears for corners, the RPM changes accordingly. These repeated rises and drops reflect the changing demands placed on the power unit throughout the lap.
+
+RPM becomes particularly useful when studied alongside the gear selection graph. A gear change usually produces a corresponding change in engine RPM. Looking at both graphs together helps us understand how the car's power delivery changes as it moves between slower corners and faster sections of the circuit.
+
+## Gear
+
+![Gear selection graph for both drivers, by corner](img-2026-telemetry-gear.png)
+
+The gear graph shows which gear each driver is using at different points around the circuit. The changes are particularly noticeable when the drivers approach slower corners and then accelerate away from them.
+
+As the cars slow down, the drivers shift into lower gears. Once they exit the corners and begin accelerating, they move back up through the gears. On the faster sections of the circuit, the cars use higher gears to operate effectively at higher speeds.
+
+Gear selection is closely connected to both speed and RPM. The selected gear affects how the engine's rotational speed relates to the car's road speed, and it also influences how the available power is delivered. This is why the gear graph is much more useful when compared with the other telemetry channels rather than studied on its own.
+
+*Telemetry graphs: GP Tempo.*
+`
+  },
+  {
+    section: "lapthesis",
     slug: "2026-abu-dhabi-upgrades",
     title: "Last-race wings and test parts",
     season: 2026,
