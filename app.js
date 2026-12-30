@@ -158,6 +158,83 @@
     $("#empty").hidden = all.length > 0;
   }
 
+  /* ---------- Breaking news pop-up (home page) ----------
+     Appears right after the intro when an article went up in the last 48 hours.
+     Shown until the visitor closes it or opens the article, then never again for
+     that article. Uses the post's "posted" time, or midnight on its "date".
+     Testing: add ?news=1 to the address to force it for the newest article. */
+  var NEWS_HOURS = 48;
+  function postedAt(p) { return new Date(p.posted || p.date + "T00:00:00").getTime(); }
+  function setupNews() {
+    var forced = /[?&]news=1(&|$)/.test(location.search), now = Date.now();
+    var fresh = all.filter(function (p) {
+      var age = now - postedAt(p);
+      return age >= 0 && age < NEWS_HOURS * 3600000;
+    }).sort(function (a, b) { return postedAt(b) - postedAt(a); });
+    var p = fresh[0] || (forced ? all[0] : null);
+    if (!p) return;
+    var key = "gof-news-" + p.slug;
+    try { if (!forced && localStorage.getItem(key) === "1") return; } catch (e) { /* private mode: just show it */ }
+    function whenIntroIsOver() {
+      if (document.querySelector(".gof-intro")) { setTimeout(whenIntroIsOver, 100); return; }
+      setTimeout(function () { showNews(p, key); }, 250);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", whenIntroIsOver);
+    else whenIntroIsOver();
+  }
+  function showNews(p, key) {
+    var s = sec(p), root = document.documentElement;
+    var hours = Math.floor((Date.now() - postedAt(p)) / 3600000);
+    var when = !p.posted || hours >= NEWS_HOURS ? "Just published" : hours < 1 ? "Just in" : hours + (hours === 1 ? " hour ago" : " hours ago");
+    var title = p.gp ? p.gp + ": " + p.title : p.title;
+    var line = "<span>New on " + esc(s.name) + "</span><span>" + esc(title) + "</span><span>Read it now</span>";
+    var el = document.createElement("div");
+    el.className = "news";
+    el.setAttribute("style", secVars(s));
+    el.innerHTML =
+      '<div class="news-flash" aria-hidden="true"></div>' +
+      '<div class="news-card" role="dialog" aria-modal="true" aria-labelledby="news-title" tabindex="-1">' +
+        '<div class="news-top"><strong class="news-slab"><i aria-hidden="true"></i>Breaking news</strong>' +
+          '<span class="news-check" aria-hidden="true"></span>' +
+          '<button type="button" class="news-close" aria-label="Close">&times;</button></div>' +
+        (p.cover ? '<div class="news-art"><img class="' + (s.coverFit === "contain" ? "is-contain" : "") + '" src="' + esc(src(p.cover)) + '" alt="" /></div>' : "") +
+        '<div class="news-body">' +
+          '<p class="news-series"><b>' + esc(s.name) + "</b><span>" + esc(when) + "</span></p>" +
+          '<h2 id="news-title">' + esc(title) + "</h2>" +
+          '<p class="news-sum">' + esc(p.summary) + "</p>" +
+          '<div class="news-actions"><a class="news-read" href="' + link(p) + '">Read it now &rarr;</a>' +
+          '<button type="button" class="news-later">Maybe later</button></div>' +
+        "</div>" +
+        '<div class="news-ticker" aria-hidden="true"><div>' + line + line + line + line + "</div></div>" +
+      "</div>";
+    body.appendChild(el);
+    var card = el.querySelector(".news-card"), before = document.activeElement, overflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    card.focus({ preventScroll: true });
+
+    function remember() { try { localStorage.setItem(key, "1"); } catch (e) { /* fine */ } }
+    function close() {
+      remember();
+      document.removeEventListener("keydown", onKey);
+      root.style.overflow = overflow;
+      el.classList.add("is-leaving");
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 300);
+      if (before && before.focus) before.focus({ preventScroll: true });
+    }
+    function onKey(e) {
+      if (e.key === "Escape") { close(); return; }
+      if (e.key !== "Tab") return;                       /* keep Tab inside the pop-up */
+      var f = card.querySelectorAll("a, button"), first = f[0], last = f[f.length - 1], at = document.activeElement;
+      if (e.shiftKey && (at === first || at === card)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+    }
+    document.addEventListener("keydown", onKey);
+    el.addEventListener("click", function (e) { if (e.target === el) close(); });
+    el.querySelector(".news-close").addEventListener("click", close);
+    el.querySelector(".news-later").addEventListener("click", close);
+    el.querySelector(".news-read").addEventListener("click", remember);
+  }
+
   /* ---------- Series page (e.g. LAPTHESIS) ---------- */
   function renderSeries() {
     var key = body.getAttribute("data-section");
@@ -303,7 +380,7 @@
     });
   }
 
-  if (page === "home") renderHome();
+  if (page === "home") { renderHome(); setupNews(); }
   else if (page === "series") renderSeries();
   else if (page === "post") renderPost();
 })();
